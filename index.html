@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173f39">
+  <title>木料计算器</title>
+  <link rel="icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./calc.js"></script>
+  <script defer src="./main.js"></script>
+  <script defer src="./update.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner"><h1>木料计算器</h1><button class="mast-btn" id="trips" type="button">车次记录 <span aria-hidden="true">›</span></button></div>
+  </header>
+  <main>
+    <p id="storage-alert" class="alert" role="alert" hidden></p>
+    <section class="total" aria-label="本车累计">
+      <div class="total-head"><span><b id="truck-no">第 1 车</b> · 累计方数</span><span class="date" id="truck-date"></span></div>
+      <div class="total-volume"><strong id="total-volume">0</strong><span>方</span></div>
+      <div class="total-foot"><span>共 <b id="total-count">0</b> 根</span><span><span id="total-price-label">金额</span> <b id="total-price">—</b> <small id="money-unit" hidden>元</small></span></div>
+    </section>
+    <div class="layout">
+      <section id="entry-section" class="entry-panel" aria-labelledby="form-title">
+        <div class="section-head"><h2 id="form-title">记一笔</h2><button id="cancel-edit" class="link" type="button" hidden>取消修改</button></div>
+        <form id="wood-form" novalidate>
+          <div class="kinds" role="group" aria-label="木料类型">
+            <button type="button" data-kind="log" aria-pressed="true">原木</button>
+            <button type="button" data-kind="board" aria-pressed="false">板材 / 方木</button>
+            <button type="button" data-kind="pole" aria-pressed="false">中央径原条</button>
+          </div>
+          <div class="fields">
+            <label>长度 <span class="input-wrap"><input id="lengthM" name="lengthM" type="text" inputmode="decimal" placeholder="输入长度" autocomplete="off" enterkeyhint="next"><span>米</span></span></label>
+            <label id="diameter-field"><span id="diameter-title">小头检尺径</span> <span class="input-wrap"><input id="diameterCm" name="diameterCm" type="text" inputmode="decimal" placeholder="输入直径" autocomplete="off" enterkeyhint="next"><span>厘米</span></span></label>
+            <label id="width-field" hidden>宽度 <span class="input-wrap"><input id="widthCm" name="widthCm" type="text" inputmode="decimal" placeholder="输入宽度" autocomplete="off" enterkeyhint="next"><span>厘米</span></span></label>
+            <label id="thickness-field" hidden>厚度 <span class="input-wrap"><input id="thicknessCm" name="thicknessCm" type="text" inputmode="decimal" placeholder="输入厚度" autocomplete="off" enterkeyhint="next"><span>厘米</span></span></label>
+            <label>根数 <span class="input-wrap"><input id="quantity" name="quantity" type="text" inputmode="numeric" value="1" autocomplete="off" enterkeyhint="next"><span>根</span></span></label>
+            <label class="price-field">单价 <small>选填</small> <span class="input-wrap"><input id="price" name="price" type="text" inputmode="decimal" placeholder="不计价" autocomplete="off" enterkeyhint="done"><span>元/方</span></span></label>
+          </div>
+          <p class="hint" id="method-hint">按原木检尺尺寸计算，1 方 = 1 立方米。</p>
+          <p class="alert" id="form-error" role="alert" hidden></p>
+          <div class="entry-action"><div class="preview" aria-label="本笔材积"><span>本笔材积</span><b id="preview-value">—</b></div><button type="submit" id="submit" class="primary">记入本车</button></div>
+        </form>
+      </section>
+      <section class="ledger" aria-labelledby="detail-title">
+        <div class="section-head"><h2 id="detail-title">本车明细</h2><span id="line-count" class="muted">0 笔</span></div>
+        <p id="empty" class="empty">记入第一笔后，木料明细会显示在这里。</p>
+        <ol id="entries"></ol>
+        <div class="ledger-actions">
+          <button type="button" class="secondary" id="undo" hidden>撤销</button>
+          <button type="button" class="secondary" id="new-trip">另开一车</button>
+        </div>
+      </section>
+    </div>
+    <p class="footnote">车次记录保存在这台设备上。</p>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-head"><h2 id="sheet-title">车次记录</h2><button type="button" class="close" id="sheet-close" aria-label="关闭窗口">关闭</button></div>
+    <div id="sheet-content"></div>
+  </dialog>
+  <div id="feedback" role="status" aria-live="polite"></div>
+</body>
+</html>
