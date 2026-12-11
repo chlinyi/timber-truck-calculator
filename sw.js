@@ -2,15 +2,15 @@ const FILES = {
   "calc.js": "sha256-eCJjwcuEHUhaUomn+NY/UhMvCoFGQqNNSnjBv3ebZKc=",
   "icon-192.png": "sha256-ddxYiqwG8LiK1VLodMfztaTGT4H9zQDR8+Rj1mA0lk0=",
   "icon-512.png": "sha256-jeyuepF/fecF6z4TJisIruH3d5HF6Z6x6jeNDBZ+yvE=",
-  "index.html": "sha256-aBii3aa0yTQ3nmlEmuc5PIl8ctsF8ueNFwTpvLFM4sg=",
+  "index.html": "sha256-m5miXgRdwzXYvXcRboimnGQQcOzrzBRrEOne6/17ayU=",
   "main.js": "sha256-8g+I0HgO2w94cjHpSljFI9aYfv9Ss+Ajp+TG2HAPM8o=",
   "manifest.webmanifest": "sha256-0ymAbEUG39nln/vzTl+sjPEiYjsmUyqvaK4rF5G5vWI=",
-  "style.css": "sha256-8YR86L0oXLiOimfVnyyHi6PTmsN15kwJ9FBTAkABKZY=",
+  "style.css": "sha256-tl/WZjlCyGqZ25UOl8QUxICGPUV2LP9DffPzYxEtfSQ=",
   "update.js": "sha256-olyghDLT8rpDUP4l1vHxcYq0QZhkdaSjVNLQBRveRBk="
 };
 const base = new URL("./", self.location.href);
 const prefix = "timber-assets:" + base.pathname + ":";
-const cacheName = prefix + "6eb12cca0ae889806d2ebf7144a637cd78c15f7fc0c438938e1aeb210ed693e0";
+const cacheName = prefix + "6f571419089a931b7827a15fdef590046473d0e2a5ee1cedcbba42cd493b446a";
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {

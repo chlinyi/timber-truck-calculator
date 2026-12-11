@@ -9,3 +9,16 @@ main{max-width:940px;margin:auto;padding:16px 16px calc(24px + env(safe-area-ins
 dialog{max-width:min(93vw,480px);width:440px;max-height:82dvh;border:1px solid var(--line);border-radius:14px;padding:18px;background:white;color:var(--ink);box-shadow:0 12px 60px #13291e36}dialog::backdrop{background:#10261ec2}.sheet-head{border-bottom:1px solid var(--line);margin-bottom:12px;gap:10px}.sheet-head h2{font-size:22px}.sheet-note{font-size:17px;line-height:1.65;margin:13px 0 17px}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}.trip-list li+li{border-top:1px solid var(--line)}.trip-choice{display:block;border:0;background:transparent;text-align:left;width:100%;min-height:68px;padding:10px 5px}.trip-choice .trip-line strong{font-size:18px}.trip-choice small{font-size:15px;color:var(--muted)}.current-tag{font-size:14px;color:var(--green);font-weight:700}.trip-choice:disabled{color:var(--ink);opacity:1}.sheet-head+.alert{margin-top:10px}#feedback{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#17352e;color:white;max-width:calc(100% - 30px);border-radius:8px;padding:10px 15px;font-size:16px;line-height:1.4;z-index:3;pointer-events:none;box-shadow:0 2px 10px #17352e28}#feedback:empty{display:none}
 @media(max-width:355px){main{padding:11px}.mast-inner{padding:0 13px}.entry-panel,.ledger{padding:13px}.fields{gap:12px 8px}.input-wrap{padding:0 6px}.primary{padding:0 15px}.kinds button{font-size:17px}.total{padding:15px}}
 @media(min-width:760px){main{padding:24px 20px 30px}.mast-inner{min-height:68px}.total{padding:19px 26px}.total-volume strong{font-size:54px}.layout{grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:start;gap:18px}.entry-panel,.ledger{padding:20px}.total-foot{justify-content:flex-start;gap:50px}.total-head .date{margin-left:auto}}
+
+.app-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.5rem;
+}
+.content-version {
+  font-size: 0.9375rem;
+  color: #d4e2db;
+  white-space: nowrap;
+}
+.mast-btn { flex-shrink: 0; }
